@@ -1,0 +1,69 @@
+Prompt Construction Pipeline (Pseudo Flow)
+
+1. Import:
+   - System-level instruction prompt
+   - Label definitions
+   - Decision rules
+
+2. Build Prompt Function
+   Inputs:
+   - OCR text (optional)
+   - Few-shot examples (optional)
+   - OCR usage flag
+
+3. Preprocess OCR Text
+   - Convert OCR text to string
+   - Handle empty/null values safely
+   - Truncate long OCR content
+
+4. Construct Few-Shot Section
+   If few-shot examples exist:
+   - Iterate over examples
+   - For each example:
+       • Add sample document text
+       • Add corresponding correct label
+   - If OCR is disabled:
+       • Use image-only placeholder instead of text
+
+5. Construct Document Input Section
+   If OCR enabled:
+       • Include OCR text block
+   Else:
+       • State that classification should rely only on image information
+
+6. Create Classification Instruction
+   The prompt guides the model through:
+   - Determining whether the transaction is:
+       • Trade-related
+       • Non-trade
+   - Applying hierarchical decision logic:
+       • Non-trade → ypgon
+       • Trade-related:
+            - goods/customs → ithode_mal
+            - advance payment → ithode_pesin
+            - other trade payments → ithode_genel
+   - Detecting specific non-commercial categories:
+       • tourism
+       • education
+       • personal transfer
+       • port fees
+       • other non-commercial payments
+
+7. Restrict Output
+   The model must return ONLY one label from:
+   - ithode_genel
+   - ithode_mal
+   - ithode_pesin
+   - ypgon
+   - other
+
+8. Final Prompt Assembly
+   Combine:
+   - System prompt
+   - Label definitions
+   - Decision rules
+   - Few-shot examples
+   - Current document input
+   - Final classification query
+
+9. Return Final Prompt

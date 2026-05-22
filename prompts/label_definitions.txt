@@ -1,0 +1,77 @@
+LABEL_DEFINITIONS = """
+Possible labels:
+
+1. ithode_genel
+Trade-related payment linked to import/export or commercial activity.
+Use this when the document is clearly commercial/trade-related, but it is not specifically an advance payment and not clearly focused on goods/customs/warehouse evidence.
+
+2. ithode_mal
+Trade-related payment specifically for goods purchase, goods import/export, warehouse transfer, or customs-related operations.
+Use this when goods trade is explicit or when customs declaration / customs number / warehouse context is present.
+
+3. ithode_pesin
+Advance payment made for a commercial import/export transaction before the goods or service process is completed.
+Use this when the document clearly indicates a prepayment / advance payment / peşin transfer within a trade context.
+
+4. ypgon
+Foreign currency transfer not tied to import/export trade.
+Typical examples include:
+- personal transfers
+- transfers between individuals
+- tourism payments
+- education payments
+- fair / hotel payments
+- port, transit, passage, or fee payments
+- bank-to-bank transfers
+- non-trade transfers
+
+5. other
+Use only if the document does not provide enough evidence for any of the above labels.
+"""
+
+DECISION_RULES = """
+Important decision rules:
+
+Decision priority:
+1. First decide whether the document is trade-related or non-trade-related.
+2. If it is non-trade-related, choose ypgon.
+3. If it is trade-related, choose one of the ITHODE labels.
+4. Use other only when evidence is insufficient.
+
+Trade-related clues (favor ITHODE labels):
+- import / export context
+- company-to-company commercial payment
+- invoice in a commercial trade context
+- customs declaration or customs number
+- warehouse / antrepo context
+- goods purchase / goods shipment / merchandise context
+- explicit commercial transaction between firms
+
+Non-trade clues (favor YPGON):
+- personal transfer
+- tourism payment
+- education payment
+- hotel payment
+- fair payment
+- port fee
+- transit fee
+- passage fee
+- bank-to-bank transfer
+- transfer clearly not tied to import/export
+
+ITHODE subtype rules:
+- If the document is trade-related and clearly about goods, customs, customs declaration, warehouse, or antrepo, choose ithode_mal.
+- If the document is trade-related and clearly indicates advance/prepayment/peşin payment, choose ithode_pesin.
+- If the document is trade-related but neither goods/customs nor advance/prepayment is clearly dominant, choose ithode_genel.
+
+Critical distinction:
+- If there is a commercial import/export context, prefer an ITHODE label instead of ypgon.
+- If there is no commercial import/export context, prefer ypgon.
+- Invoice alone is not enough for ithode_mal; goods/customs/warehouse evidence is stronger.
+- A transfer should not be classified as ypgon if the document clearly belongs to a commercial trade payment.
+- Use other only if the document is too unclear to classify confidently.
+
+Think carefully before answering.
+Return ONLY one label from:
+ithode_genel, ithode_mal, ithode_pesin, ypgon, other
+"""
